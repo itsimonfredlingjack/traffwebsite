@@ -7,10 +7,6 @@ colours of the site, and written in the sizes and formats the page asks for.
     python3 tools/photos.py [path/to/last-swift/assets]
 
 Needs Pillow and ffmpeg with libaom-av1 (for AVIF).
-
-Each JPEG and WebP carries a note on where it came from (written with
-Impeccable's `embed-prompt`). Writing the files again drops it: embed it
-again afterwards, and check with `impeccable embed-prompt --scan site`.
 """
 
 import subprocess

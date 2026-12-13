@@ -1,7 +1,5 @@
 # Product
 
-<!-- impeccable:product-schema 1 -->
-
 Recorded 2026-12-13 from Simon's brief for the public website, the product definition in Linear (project "Träff AI") and the app source (traffai, commit 5415d5a). No interview round was held: the brief delegates creative and technical decisions. Lines marked *(inferred)* are conclusions from that material, not answers Simon gave.
 
 ## Platform
