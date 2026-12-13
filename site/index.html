@@ -1,5 +1,330 @@
 <!doctype html>
 <html lang="sv">
+<head>
 <meta charset="utf-8">
-<title>Träff</title>
-<!-- traff-placeholder: delete this file. The pipeline refuses to deploy it from main. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
+<title>Träff – det står någonstans. Träff visar var.</title>
+<meta name="description" content="Träff svarar på frågor om en förenings eller organisations handlingar och visar raden i originalet som varje svar bygger på.">
+<link rel="canonical" href="https://xn--trff-moa.app/">
+<meta name="theme-color" content="#191916">
+<meta name="color-scheme" content="dark">
+<!-- google-site-verification -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="Träff">
+<meta property="og:url" content="https://xn--trff-moa.app/">
+<meta property="og:title" content="Träff – det står någonstans. Träff visar var.">
+<meta property="og:description" content="Träff svarar på frågor om en förenings eller organisations handlingar och visar raden i originalet som varje svar bygger på.">
+<meta property="og:image" content="https://xn--trff-moa.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Träff. En mening ur ett styrelseprotokoll är markerad med gul penna och har fått nummer 2.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#innehall">Hoppa till innehållet</a>
+
+<header class="bar">
+  <a class="bar__mark" href="#top" aria-label="Träff, till början av sidan">
+    <svg class="ordmarke" viewBox="0 0 491 186" aria-hidden="true" focusable="false"><path d="M7 12H143L136 40H93V177H61V40H0Z"/><path d="M114 177V59H143V82C149 66 167 56 191 58L184 87C160 84 144 98 144 122V177Z"/><path fill-rule="evenodd" d="M196 96C199 71 219 56 251 56C284 56 303 72 303 102V177H275V159C267 172 252 180 232 180C207 180 191 166 191 145C191 121 209 110 236 107L274 103V100C274 86 266 79 250 79C236 79 227 85 225 96ZM274 123L243 127C227 129 220 133 220 143C220 152 227 157 240 157C260 157 274 144 274 126Z"/><path d="M333 177V84H310L316 59H333V53C333 22 351 6 382 6H398L392 31H386C370 31 363 38 363 53V59H405V51C405 20 423 4 454 4H480L474 29H458C442 29 435 36 435 51V59H489L483 84H435V177H405V84H363V177Z"/><path class="ordmarke__streck" d="M214 12H244L237 40H207Z M262 12H292L285 40H255Z"/></svg>
+  </a>
+  <a class="bar__login" href="https://app.träff.app/">Logga in</a>
+</header>
+
+<main id="innehall">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <canvas class="hero__swifts" aria-hidden="true"></canvas>
+  <div class="hero__sky">
+    <h1 class="hero__title" id="hero-title"><span>Det står någonstans.</span> <span>Träff visar var.</span></h1>
+    <p class="hero__lede">Ställ en fråga om föreningens protokoll, stadgar, avtal och planer. Träff svarar och visar var i originalet det står, ord för ord.</p>
+  </div>
+
+  <div class="facade" data-facade>
+    <div class="facade__art">
+      <picture>
+        <source media="(max-width: 47.99rem)" srcset="img/fasad-smal.svg" width="1000" height="1300">
+        <img class="facade__drawing" src="img/fasad-bred.svg" width="2400" height="1300" alt="Fasadritning av Brf Lindgårdens hus: tegeltak med takkupor och skorstenar, fyra våningar med fönster, en entré i mitten och en port till gården.">
+      </picture>
+      <div class="facade__levels" aria-hidden="true">
+        <span class="level" style="--y: 13.077%">+18,60</span>
+        <span class="level" style="--y: 33.077%">+13,20</span>
+        <span class="level" style="--y: 84.615%">±0,00</span>
+        <span class="level level--below" style="--y: 95.385%">−2,80</span>
+      </div>
+      <div class="facade__marks" aria-hidden="true">
+        <span class="fmark" data-for="takfot" style="--x: 28%; --y: 34.923%; --wx: 25%; --wy: 34.923%"></span>
+        <span class="fmark" data-for="fonster" style="--x: 61%; --y: 52.692%; --wx: 41.667%; --wy: 52.692%"></span>
+        <span class="fmark" data-for="entre" style="--x: 39%; --y: 80%; --wx: 50%; --wy: 80%"></span>
+        <span class="fmark" data-for="gard" style="--x: 83%; --y: 72.8%; --wx: 83.333%; --wy: 72.8%"></span>
+      </div>
+    </div>
+
+    <div class="fragor" role="tablist" aria-label="Exempelfrågor" data-fragor>
+      <button class="fraga" role="tab" id="fraga-takfot" aria-controls="svar-takfot" aria-selected="true" data-key="takfot" style="--x: 25%; --y: 34.923%">
+        <span class="qpin" aria-hidden="true"></span><span class="fraga__text">Får takläggarna börja i maj?</span>
+      </button>
+      <button class="fraga" role="tab" id="fraga-fonster" aria-controls="svar-fonster" aria-selected="false" tabindex="-1" data-key="fonster" style="--x: 41.667%; --y: 52.692%">
+        <span class="qpin" aria-hidden="true"></span><span class="fraga__text">Vem ansvarar för fönstren?</span>
+      </button>
+      <button class="fraga fraga--left" role="tab" id="fraga-entre" aria-controls="svar-entre" aria-selected="false" tabindex="-1" data-key="entre" style="--x: 50%; --y: 80%">
+        <span class="qpin" aria-hidden="true"></span><span class="fraga__text">När ska kallelsen till stämman skickas ut?</span>
+      </button>
+      <button class="fraga fraga--left" role="tab" id="fraga-gard" aria-controls="svar-gard" aria-selected="false" tabindex="-1" data-key="gard" style="--x: 83.333%; --y: 72.8%">
+        <span class="qpin" aria-hidden="true"></span><span class="fraga__text">Får jag sätta upp en laddbox på gården?</span>
+      </button>
+    </div>
+
+  </div>
+
+  <div class="svaren">
+    <section class="svar" role="tabpanel" id="svar-takfot" aria-labelledby="fraga-takfot" tabindex="0">
+      <h2 class="svar__fraga">Får takläggarna börja i maj?</h2>
+      <p class="svar__status"><span class="smark smark--par" aria-hidden="true"><i></i><i></i></span>Handlingarna säger olika</p>
+      <p class="svar__text">Enligt kontraktet börjar arbetet på norra takfallet den 4 maj 2027<a class="cite" href="#kalla-takfot-1"><span class="visually-hidden">källa </span>1</a>. Men 2019 beslutade styrelsen att arbeten där får börja först när den sista tornseglaren har lämnat boet<a class="cite" href="#kalla-takfot-2"><span class="visually-hidden">källa </span>2</a>.</p>
+      <ol class="kallor">
+        <li id="kalla-takfot-1"><span class="cite" aria-hidden="true">1</span><q class="hl dokfont--sans" data-doc="kontrakt-tak">Arbetena påbörjas den 4 maj 2027 med norra takfallet.</q><span class="ref">Entreprenadkontrakt yttertak, s. 2</span></li>
+        <li id="kalla-takfot-2"><span class="cite" aria-hidden="true">2</span><q class="hl dokfont--serif" data-doc="protokoll-2019-05-14">arbeten på norra takfallet får påbörjas först när den sista tornseglaren har lämnat boet</q><span class="ref">Styrelseprotokoll 2019-05-14, s. 1</span></li>
+      </ol>
+      <p class="svar__not">Träff avgör inte vilken uppgift som gäller. Läs båda ställena och fråga styrelsen om det är oklart.</p>
+      <a class="svar__vidare" href="#kallan">Följ svaret till källan</a>
+    </section>
+
+    <section class="svar" role="tabpanel" id="svar-fonster" aria-labelledby="fraga-fonster" tabindex="0" hidden>
+      <h2 class="svar__fraga">Vem ansvarar för fönstren?</h2>
+      <p class="svar__text">Det beror på vilken del av fönstret det gäller. Du som bor i lägenheten svarar för glas och bågar<a class="cite" href="#kalla-fonster-1"><span class="visually-hidden">källa </span>1</a>. Föreningen svarar för fönsterkarmarna och för att måla fönstrens utsidor<a class="cite" href="#kalla-fonster-2"><span class="visually-hidden">källa </span>2</a>.</p>
+      <ol class="kallor">
+        <li id="kalla-fonster-1"><span class="cite" aria-hidden="true">1</span><q class="hl dokfont--garamond" data-doc="stadgar-2021">Bostadsrättshavaren svarar för glas och bågar i lägenhetens fönster</q><span class="ref">Stadgar 2021, § 32</span></li>
+        <li id="kalla-fonster-2"><span class="cite" aria-hidden="true">2</span><q class="hl dokfont--garamond" data-doc="stadgar-2021">Föreningen svarar för fasader, yttertak och fönsterkarmar samt för målning av fönstrens utsidor.</q><span class="ref">Stadgar 2021, § 33</span></li>
+      </ol>
+      <div class="enklare" data-enklare>
+        <button class="enklare__knapp" type="button" aria-expanded="false" aria-controls="enklare-fonster">Förklara enklare</button>
+        <div class="enklare__text" id="enklare-fonster" hidden>
+          <h3>Med enklare ord</h3>
+          <p>Spricker en ruta är det du som betalar. När fönstren ska målas utvändigt gör föreningen det.</p>
+          <p class="enklare__fot">Förklaringen är Träffs egna ord. Citaten står ordagrant i stadgarna. Säger de olika saker gäller citatet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="svar" role="tabpanel" id="svar-entre" aria-labelledby="fraga-entre" tabindex="0" hidden>
+      <h2 class="svar__fraga">När ska kallelsen till stämman skickas ut?</h2>
+      <p class="svar__text">Tidigast sex veckor och senast två veckor före stämman<a class="cite" href="#kalla-entre-1"><span class="visually-hidden">källa </span>1</a>. De äldre stadgarna säger tidigast fyra veckor<a class="cite" href="#kalla-entre-2"><span class="visually-hidden">källa </span>2</a>, men de gäller inte längre.</p>
+      <ol class="kallor">
+        <li id="kalla-entre-1"><span class="cite" aria-hidden="true">1</span><q class="hl dokfont--garamond" data-doc="stadgar-2021">Kallelse till föreningsstämma ska utfärdas tidigast sex veckor och senast två veckor före stämman.</q><span class="ref">Stadgar 2021, § 13</span></li>
+        <li id="kalla-entre-2" class="kallor__slut"><span class="cite" aria-hidden="true">2</span><q class="hl dokfont--garamond" data-doc="stadgar-2012">Kallelse till föreningsstämma ska utfärdas tidigast fyra veckor och senast två veckor före stämman.</q><span class="ref"><s>Stadgar 2012, § 14</s> Gäller inte längre sedan 14 september 2021. Ersatt av Stadgar 2021.</span></li>
+      </ol>
+    </section>
+
+    <section class="svar" role="tabpanel" id="svar-gard" aria-labelledby="fraga-gard" tabindex="0" hidden>
+      <h2 class="svar__fraga">Får jag sätta upp en laddbox på gården?</h2>
+      <p class="svar__status"><span class="smark smark--saknas" aria-hidden="true"><i></i></span>Uppgift saknas</p>
+      <p class="svar__text">Föreningens handlingar säger inget om laddboxar. Fråga styrelsen.</p>
+      <p class="svar__logg">Sökte i 214 handlingar. Läste Trivselregler 2023, Stadgar 2021 och 2 till.</p>
+    </section>
+    <p class="ritningshuvud"><span>Brf Lindgården, fasad mot gatan</span><span>Föreningen är påhittad</span></p>
+  </div>
+</section>
+
+<section class="kalla" id="kallan" aria-labelledby="kalla-title">
+  <div class="kalla__intro">
+    <h2 id="kalla-title">Från fråga till källa</h2>
+    <p>Svaret om takläggarna bygger på två meningar i Brf Lindgårdens 214 handlingar. Så här hittade Träff dem.</p>
+  </div>
+
+  <div class="dive" data-dive>
+    <div class="dive__stage">
+      <canvas class="dive__wall" aria-hidden="true"></canvas>
+      <div class="dive__world">
+
+        <article class="dok dok--avtal" id="dok-kontrakt-tak" data-doc-id="kontrakt-tak" aria-label="Entreprenadkontrakt yttertak, sida 2">
+          <header class="dok__huvud">
+            <span>Brf Lindgården – Norrbo Tak AB</span>
+            <span>Sida 2 av 4</span>
+          </header>
+          <p class="dok__titel">Entreprenadkontrakt, omläggning av yttertak</p>
+          <h3>2 Kontraktshandlingar</h3>
+          <p>2.1 Kontraktshandlingarna gäller i följande ordning: detta kontrakt, AB 04, beskrivning daterad 2026-09-30 och entreprenörens anbud.</p>
+          <h3>3 Tider</h3>
+          <p>3.1 <mark class="hl" data-pen="1" data-doc="kontrakt-tak">Arbetena påbörjas den 4 maj 2027 med norra takfallet.</mark><span class="cite" data-pin="1" aria-hidden="true">1</span></p>
+          <p>3.2 Södra takfallet läggs om när arbetet på norra takfallet är klart.</p>
+          <p>3.3 Entreprenaden ska vara färdigställd senast den 30 september 2027.</p>
+          <h3>4 Ställning och skydd</h3>
+          <p>4.1 Entreprenören ansvarar för ställning, väderskydd och avspärrningar mot gården.</p>
+          <p>4.2 Ställningen får stå kvar på gården högst åtta veckor i taget.</p>
+          <h3>5 Kontraktssumma</h3>
+          <p>5.1 Kontraktssumman är 2 180 000 kronor exklusive mervärdesskatt.</p>
+          <footer class="dok__fot"><span>Entreprenadkontrakt yttertak</span><span>2026-10-28</span></footer>
+        </article>
+
+        <article class="dok dok--protokoll dok--scan" id="dok-protokoll-2019-05-14" data-doc-id="protokoll-2019-05-14" aria-label="Styrelseprotokoll 14 maj 2019, inskannat">
+          <span class="dok__hal" aria-hidden="true"></span>
+          <p class="dok__forening">Bostadsrättsföreningen Lindgården</p>
+          <p class="dok__titel">Protokoll fört vid styrelsemöte</p>
+          <dl class="dok__fakta">
+            <dt>Datum</dt><dd>14 maj 2019, kl. 19.00</dd>
+            <dt>Plats</dt><dd>Föreningslokalen</dd>
+            <dt>Närvarande</dt><dd>Karin Ek (ordförande), Per Lindqvist, Anna Berg och Mats Holm</dd>
+          </dl>
+          <h3>§ 1 Mötets öppnande</h3>
+          <p>Ordföranden förklarade mötet öppnat.</p>
+          <h3>§ 2 Val av justerare</h3>
+          <p>Per Lindqvist valdes att justera protokollet.</p>
+          <h3>§ 3 Föregående protokoll</h3>
+          <p>Protokollet från 9 april 2019 lades till handlingarna.</p>
+          <h3>§ 4 Tornseglare under takfoten</h3>
+          <p>Tornseglare häckar under takfoten på norra fasaden. Styrelsen beslutade att bona ska bevaras och att <mark class="hl" data-pen="2" data-doc="protokoll-2019-05-14">arbeten på norra takfallet får påbörjas först när den sista tornseglaren har lämnat boet</mark><span class="cite" data-pin="2" aria-hidden="true">2</span>.</p>
+          <h3>§ 5 Gården</h3>
+          <p>Styrelsen godkände planteringsplanen för gården.</p>
+          <h3>§ 6 Nästa möte</h3>
+          <p>Nästa möte hålls 11 juni 2019 kl. 19.00.</p>
+          <div class="dok__signaturer">
+            <p>Vid protokollet<br><svg class="namn" viewBox="0 0 120 34" aria-hidden="true"><path d="M4 24c6-14 10-18 12-14s-6 16-2 14 8-12 12-10-2 10 2 9 6-7 9-6-1 6 2 6 5-5 8-4 2 4 5 3c6-2 10-6 16-5s10 3 18 1"/></svg><span>Anna Berg</span></p>
+            <p>Justeras<br><svg class="namn" viewBox="0 0 120 34" aria-hidden="true"><path d="M6 22c3-9 8-16 10-15s-4 15-1 15 5-9 9-9 1 8 4 8 4-6 7-6 2 5 5 5 6-8 10-7-3 7 0 7c8 0 16-5 26-4 8 1 12 2 22-2"/></svg><span>Karin Ek</span></p>
+            <p><br><svg class="namn" viewBox="0 0 120 34" aria-hidden="true"><path d="M5 25c4-12 7-19 9-18 3 2-3 17 0 17s7-13 11-12-3 11 1 11 5-6 8-6 1 5 4 5 6-6 9-6 3 4 6 3 8-4 14-4 10 2 16 1 12-4 18-6"/></svg><span>Per Lindqvist</span></p>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="dive__hud">
+        <p class="dive__ref" aria-hidden="true" data-ref>Brf Lindgårdens arkiv, 214 handlingar</p>
+        <ol class="steg" data-steg>
+          <li data-step="1" data-pagar="Söker i 214 handlingar">Sökte i 214 handlingar</li>
+          <li data-step="2" data-pagar="Läser Entreprenadkontrakt yttertak, Styrelseprotokoll 2019-05-14 och 4 till">Läste Entreprenadkontrakt yttertak, Styrelseprotokoll 2019-05-14 och 4 till</li>
+          <li data-step="3" data-pagar="Skriver svaret och jämför varje citat med originalet">Skrev svaret och jämförde varje citat med originalet</li>
+        </ol>
+        <p class="dive__regel" data-regel>Ett nummer visas först när citatet har hittats ordagrant i originalet.</p>
+        <div class="dive__svar" data-svar>
+          <p class="dive__fraga">Får takläggarna börja i maj?</p>
+          <p class="svar__status"><span class="smark smark--par" aria-hidden="true"><i></i><i></i></span>Handlingarna säger olika</p>
+          <p class="svar__text">Enligt kontraktet börjar arbetet på norra takfallet den 4 maj 2027<span class="cite" data-pin="1">1</span>. Men 2019 beslutade styrelsen att arbeten där får börja först när den sista tornseglaren har lämnat boet<span class="cite" data-pin="2">2</span>.</p>
+          <p class="svar__not">Båda citaten står ordagrant i sina handlingar. Träff avgör inte vilken uppgift som gäller. Läs båda ställena och fråga styrelsen om det är oklart.</p>
+          <p class="svar__logg">Läste 9 sidor i 6 handlingar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="legend" id="teckenforklaring" aria-labelledby="legend-title">
+  <h2 id="legend-title">Gult betyder att orden står i originalet.</h2>
+  <p class="legend__lede">Träff skiljer på vad handlingarna säger och vad Träff själv säger. Varje markering i ett svar har en betydelse.</p>
+  <dl class="legend__lista">
+    <div class="legend__rad">
+      <dt><span class="lmark" aria-hidden="true"><span class="cite cite--stor">1</span></span>Citat i originalet</dt>
+      <dd>Numret visas först när citatet har hittats ordagrant i handlingen. Klickar du på numret öppnas handlingen där citatet står.</dd>
+    </div>
+    <div class="legend__rad">
+      <dt><span class="lmark" aria-hidden="true"><span class="smark smark--par smark--stor"><i>1</i><i>2</i></span></span>Handlingarna säger olika</dt>
+      <dd>Två citat står ordagrant i var sin handling men säger olika saker. Träff avgör inte vilken uppgift som gäller.</dd>
+    </div>
+    <div class="legend__rad">
+      <dt><span class="lmark" aria-hidden="true"><span class="smark smark--saknas smark--stor"><i></i></span></span>Uppgift saknas</dt>
+      <dd>Handlingarna säger inget om saken, och svaret säger det.</dd>
+    </div>
+    <div class="legend__rad">
+      <dt><span class="lmark" aria-hidden="true"><s class="lmark__slut">Stadgar 2012</s></span>Gäller inte längre</dt>
+      <dd>En handling som har ersatts märks med när den slutade gälla och vad som ersatte den. Uppgiften kommer från en nyare handling eller från styrelsen.</dd>
+    </div>
+    <div class="legend__rad">
+      <dt><span class="lmark" aria-hidden="true"><span class="lmark__egen">Med enklare ord</span></span>Träffs egna ord</dt>
+      <dd>Text utan nummer är Träffs egna ord, till exempel när du ber om en enklare förklaring. Säger förklaringen något annat än citatet gäller citatet.</dd>
+    </div>
+    <div class="legend__rad">
+      <dt><span class="lmark" aria-hidden="true"><span class="lmark__utkast"><i></i><i></i><i></i></span></span>Utkast som inte håller</dt>
+      <dd>Står citaten i ett utkast inte ordagrant i handlingarna visas utkastet inte alls.</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="arkiv" id="arkivet" aria-labelledby="arkiv-title">
+  <div class="arkiv__text">
+    <h2 id="arkiv-title">Lägg in allt som det är.</h2>
+    <p>Ladda upp handlingarna som de ligger, med de filnamn de råkar ha. PDF- och Word-filer går att lägga in en och en eller packade i zip-filer. Inskannade papper läses med textigenkänning.</p>
+    <p>Träff ser vad varje handling är, vilket datum den har och vem den gäller, och sorterar in den i arkivet. Arkivet går att söka i och läsa även utan att ställa en fråga.</p>
+  </div>
+
+  <div class="sortering" data-sortering>
+    <div class="sortering__in">
+      <h3>Uppladdat</h3>
+      <ul class="filer" data-filer></ul>
+    </div>
+    <div class="sortering__ut">
+      <h3>Arkivet</h3>
+      <div class="hyllor" data-hyllor></div>
+    </div>
+  </div>
+
+  <ul class="noter">
+    <li>PDF och Word (.docx)</li>
+    <li>Zip-filer med upp till 500 filer</li>
+    <li>Upp till 50 MB per fil</li>
+    <li>Textigenkänning för inskannade papper</li>
+  </ul>
+
+  <form class="sok" role="search" data-sok>
+    <label for="sok-falt">Sök i Brf Lindgårdens arkiv</label>
+    <div class="sok__rad">
+      <input id="sok-falt" type="search" name="q" autocomplete="off" spellcheck="false" aria-describedby="sok-antal">
+    </div>
+    <p class="sok__forslag">Pröva <button type="button" data-forslag>tornseglare</button>, <button type="button" data-forslag>tvättstugan</button> eller <button type="button" data-forslag>årsavgift</button>.</p>
+    <p class="sok__antal" id="sok-antal" role="status" data-antal>Här finns tolv av föreningens 214 handlingar.</p>
+    <ol class="sok__traffar" data-traffar></ol>
+  </form>
+</section>
+
+<section class="huset" id="huset" aria-labelledby="huset-title">
+  <figure class="huset__bild">
+    <picture>
+      <source type="image/avif" srcset="img/bo-1200.avif 1200w, img/bo-1672.avif 1672w, img/bo-800.avif 800w" sizes="(min-width: 64rem) 58vw, 100vw">
+      <source type="image/webp" srcset="img/bo-1200.webp 1200w, img/bo-1672.webp 1672w, img/bo-800.webp 800w" sizes="(min-width: 64rem) 58vw, 100vw">
+      <img src="img/bo-1200.jpg" width="1672" height="941" loading="lazy" decoding="async" alt="En tornseglarunge tittar ut under en takpanna.">
+    </picture>
+    <figcaption>Tornseglare häckar under takpannorna och återvänder till samma bo år efter år.</figcaption>
+  </figure>
+  <div class="huset__text">
+    <h2 id="huset-title">Styrelser byts ut. Handlingarna blir kvar.</h2>
+    <p>En bostadsrättsförening fattar beslut som gäller i årtionden, men styrelsen byts ut med några års mellanrum. Av dem som beslutade om tornseglarna 2019 sitter ingen kvar i Lindgårdens styrelse. Beslutet gäller ändå.</p>
+    <ol class="styrelser">
+      <li><span class="styrelser__ar">2019</span><q class="hl dokfont--serif" data-doc="protokoll-2019-05-14">Närvarande: Karin Ek (ordförande), Per Lindqvist, Anna Berg och Mats Holm.</q><span class="ref">Styrelseprotokoll 2019-05-14</span></li>
+      <li><span class="styrelser__ar">2026</span><q class="hl dokfont--sans" data-doc="stamma-2026">Till ledamöter valdes Leila Haddad, Jonas Sandberg, Eva Lund och Mikael Strand.</q><span class="ref">Stämmoprotokoll 2026, § 13</span></li>
+    </ol>
+    <p>Därför utvecklas Träff först för bostadsrättsföreningar. Samma behov finns i alla organisationer där besluten lever längre än de som fattade dem.</p>
+  </div>
+</section>
+
+<section class="slut" id="logga-in" aria-labelledby="slut-title">
+  <picture class="slut__bild">
+    <source type="image/avif" srcset="img/gard-1200.avif 1200w, img/gard-1672.avif 1672w, img/gard-800.avif 800w" sizes="100vw">
+    <source type="image/webp" srcset="img/gard-1200.webp 1200w, img/gard-1672.webp 1672w, img/gard-800.webp 800w" sizes="100vw">
+    <img src="img/gard-1200.jpg" width="1672" height="941" loading="lazy" decoding="async" alt="">
+  </picture>
+  <div class="slut__text">
+    <h2 id="slut-title">Följ svaret till källan.</h2>
+    <p>Träff används i webbläsaren på datorn. Logga in med kontot du har fått av föreningens styrelse.</p>
+    <a class="knapp" href="https://app.träff.app/">Logga in</a>
+    <p class="slut__kontakt">Vill ni veta mer om Träff? Skriv till <a href="mailto:traff.application@gmail.com">traff.application@gmail.com</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="fot">
+  <svg class="ordmarke ordmarke--fot" viewBox="0 0 491 186" role="img" aria-label="Träff"><path d="M7 12H143L136 40H93V177H61V40H0Z"/><path d="M114 177V59H143V82C149 66 167 56 191 58L184 87C160 84 144 98 144 122V177Z"/><path fill-rule="evenodd" d="M196 96C199 71 219 56 251 56C284 56 303 72 303 102V177H275V159C267 172 252 180 232 180C207 180 191 166 191 145C191 121 209 110 236 107L274 103V100C274 86 266 79 250 79C236 79 227 85 225 96ZM274 123L243 127C227 129 220 133 220 143C220 152 227 157 240 157C260 157 274 144 274 126Z"/><path d="M333 177V84H310L316 59H333V53C333 22 351 6 382 6H398L392 31H386C370 31 363 38 363 53V59H405V51C405 20 423 4 454 4H480L474 29H458C442 29 435 36 435 51V59H489L483 84H435V177H405V84H363V177Z"/><path class="ordmarke__streck" d="M214 12H244L237 40H207Z M262 12H292L285 40H255Z"/></svg>
+  <div class="fot__text">
+    <p>Brf Lindgården finns inte. Föreningen, dess handlingar och citaten på sidan är påhittade för att visa hur Träff fungerar. Varje gul markering står ordagrant i föreningens handlingar, och det kontrolleras varje gång sidan publiceras.</p>
+    <p>Sidan använder inga kakor och ingen spårning.</p>
+    <p>Typsnitt: Familjen Grotesk, EB Garamond samt Arkivserif, Arkivsans och Arkivmono, som bygger på Liberation Serif, Carlito och Liberation Mono. Fotografierna är bildgenererade för filmen The Last Swift.</p>
+  </div>
+  <p class="fot__copy">© 2026 Träff</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,2123 @@
+/* Träff – träff.app
+   Ink is the ground. Paper is for documents and drawn line. Yellow marks only
+   words that stand verbatim in an original: highlights, citation numbers and
+   the two strokes over the ä. */
+
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("../fonts/familjen-grotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Arkivserif";
+  src: url("../fonts/arkivserif-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Arkivserif";
+  src: url("../fonts/arkivserif-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Arkivsans";
+  src: url("../fonts/arkivsans-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Arkivsans";
+  src: url("../fonts/arkivsans-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Arkivmono";
+  src: url("../fonts/arkivmono-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --ink: #191916;
+  --ink-raised: #20201d;
+  --paper: #f4f1e7;
+  --paper-2: rgb(244 241 231 / 0.8);
+  --paper-3: rgb(244 241 231 / 0.62);
+  --rule: rgb(244 241 231 / 0.16);
+  --rule-strong: rgb(244 241 231 / 0.42);
+  --yellow: #ffcf16;
+  --page: #f4f1e7;
+  --scan: #e8e4d8;
+  --doc-ink: #1d1d1a;
+
+  --f-traff: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-serif: "Arkivserif", "Liberation Serif", "Times New Roman", serif;
+  --f-sans: "Arkivsans", Carlito, Calibri, sans-serif;
+  --f-garamond: "EB Garamond", Garamond, "Times New Roman", serif;
+  --f-mono: "Arkivmono", "Liberation Mono", "Courier New", monospace;
+
+  --margin: clamp(1.25rem, 4.2vw, 3.5rem);
+  --bar-h: 3.75rem;
+  --section-pad: clamp(5rem, 11vw, 10rem);
+  --slant: 14deg;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
+  scrollbar-color: rgb(244 241 231 / 0.32) var(--ink);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--bar-h) + 1rem);
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--f-traff);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  font-kerning: normal;
+  font-variant-numeric: lining-nums proportional-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within {
+    scroll-behavior: smooth;
+  }
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--rule-strong);
+  transition: text-decoration-color 160ms ease;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  left: var(--margin);
+  top: 0.5rem;
+  z-index: 100;
+  padding: 0.5rem 0.875rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-160%);
+}
+
+.skip:focus-visible {
+  transform: none;
+  outline-color: var(--paper);
+}
+
+h2 {
+  font-size: clamp(2.25rem, 1.2rem + 3.6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+/* ---------------------------------------------------------------- marks */
+
+/* A citation number: the ä-stroke parallelogram in yellow. It only ever
+   appears beside a quote that stands verbatim in its document. */
+.cite {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6em;
+  height: 1.22em;
+  margin-inline: 0.28em 0.1em;
+  padding-inline: 0.2em;
+  color: var(--ink);
+  font-family: var(--f-traff);
+  font-size: 0.74em;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  vertical-align: 0.32em;
+}
+
+.cite::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--yellow);
+  transform: skewX(calc(var(--slant) * -1));
+}
+
+a.cite:hover::before {
+  outline: 1px solid var(--paper);
+  outline-offset: 2px;
+}
+
+a.cite:focus-visible {
+  outline: none;
+}
+
+a.cite:focus-visible::before {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+.cite--stor {
+  font-size: 1.75rem;
+  vertical-align: 0;
+  margin: 0;
+}
+
+/* A highlight: yellow pen behind the exact words, with slanted ends on every
+   line it wraps to. Ink text sits on it. */
+.hl {
+  --cap: 0.3em;
+  color: var(--doc-ink);
+  background:
+    linear-gradient(to bottom right, transparent 50%, var(--yellow) 50%) left / var(--cap) 100% no-repeat,
+    linear-gradient(var(--yellow), var(--yellow)) center / calc(100% - 2 * var(--cap) + 1px) 100% no-repeat,
+    linear-gradient(to top left, transparent 50%, var(--yellow) 50%) right / var(--cap) 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0.06em 0.34em;
+  margin-inline: -0.16em;
+  quotes: none;
+}
+
+q.hl::before,
+q.hl::after {
+  content: none;
+}
+
+.dokfont--serif {
+  font-family: var(--f-serif);
+}
+
+.dokfont--sans {
+  font-family: var(--f-sans);
+}
+
+.dokfont--garamond {
+  font-family: var(--f-garamond);
+  font-size: 1.06em;
+}
+
+/* Status marks share the same shape. Two strokes: the documents disagree.
+   A dashed outline: nothing in the documents. */
+.smark {
+  display: inline-flex;
+  gap: 0.14em;
+  flex: none;
+}
+
+.smark i {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.95em;
+  height: 0.92em;
+  font-style: normal;
+}
+
+.smark i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: skewX(calc(var(--slant) * -1));
+}
+
+.smark--par i::before {
+  background: var(--yellow);
+}
+
+.smark--saknas i {
+  width: 1.2em;
+}
+
+.smark--saknas i::before {
+  border: 1.5px dashed var(--paper-2);
+}
+
+.smark--stor {
+  font-size: 2.6rem;
+  gap: 0.16em;
+}
+
+.smark--stor i {
+  color: var(--ink);
+  font-family: var(--f-traff);
+  font-size: 0.62em;
+  font-weight: 700;
+  width: 1.5em;
+  height: 1.45em;
+}
+
+.smark--stor.smark--saknas i {
+  width: 1.9em;
+}
+
+.smark--stor.smark--saknas i::before {
+  border-width: 2px;
+}
+
+.ref {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--paper-3);
+}
+
+.ref s {
+  text-decoration-thickness: 1px;
+}
+
+/* ------------------------------------------------------------------ bar */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--bar-h);
+  padding-inline: var(--margin);
+  background: var(--ink);
+}
+
+/* The bar sits on a dimension line, as in the film's elevation. */
+.bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 13px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--rule-strong), var(--rule-strong)) 0 6px / 100% 1px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='13'%3E%3Cpath d='M0 0v13M-4 10.5l8-8' stroke='%23f4f1e7' stroke-opacity='.42' fill='none'/%3E%3C/svg%3E") var(--margin) 0 / 168px 13px repeat-x;
+}
+
+.bar__mark {
+  display: block;
+  color: var(--paper);
+}
+
+.ordmarke {
+  width: auto;
+  height: 1.75rem;
+  fill: currentColor;
+}
+
+.ordmarke__streck {
+  fill: var(--yellow);
+}
+
+.bar__login {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 1.125rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 1rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.bar__login:hover {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--paper);
+}
+
+/* ----------------------------------------------------------------- hero */
+
+.hero {
+  --sky-pad: clamp(2.75rem, 8vh, 6rem);
+  --h1: clamp(2.875rem, 0.85rem + 6.2vw, 6rem);
+  --lede-gap: clamp(1rem, 2.4vh, 1.75rem);
+  position: relative;
+  isolation: isolate;
+}
+
+.hero__swifts {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero__sky {
+  position: relative;
+  z-index: 2;
+  padding: var(--sky-pad) var(--margin) 0;
+}
+
+.hero__title {
+  font-size: var(--h1);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+}
+
+.hero__title span {
+  display: block;
+}
+
+.hero__lede {
+  max-width: 34ch;
+  margin-top: var(--lede-gap);
+  font-size: clamp(1.125rem, 0.98rem + 0.5vw, 1.375rem);
+  line-height: 1.42;
+  color: var(--paper-2);
+  text-wrap: pretty;
+}
+
+.facade {
+  position: relative;
+  margin-top: clamp(-5rem, -4.6vw, -1rem);
+}
+
+.facade__art {
+  position: relative;
+}
+
+.facade__drawing {
+  width: 100%;
+  height: auto;
+}
+
+.facade__levels {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.level {
+  position: absolute;
+  left: var(--margin);
+  top: var(--y);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.05rem 0.35rem 0.05rem 0;
+  background: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.6875rem;
+  color: var(--paper-3);
+  transform: translateY(-100%);
+}
+
+.level::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-inline: 5px solid transparent;
+  border-top: 8px solid var(--paper-3);
+}
+
+.level--below {
+  color: var(--paper-3);
+}
+
+/* Question pins: hollow until chosen. */
+.qpin {
+  position: relative;
+  flex: none;
+  width: 1.25rem;
+  height: 1.125rem;
+}
+
+.qpin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--paper);
+  background: var(--ink);
+  transform: skewX(calc(var(--slant) * -1));
+  transition: background-color 200ms ease;
+}
+
+[aria-selected="true"] > .qpin::before,
+.fmark.is-valt::before {
+  background: var(--paper);
+}
+
+.fragor {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.fraga {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.375rem;
+  margin: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  pointer-events: auto;
+  transform: translate(-1rem, -50%);
+}
+
+.fraga--left {
+  flex-direction: row-reverse;
+  transform: translate(calc(-100% + 1rem), -50%);
+}
+
+.fraga__text {
+  padding: 0.3rem 0.6rem 0.35rem;
+  background: var(--ink);
+  border: 1px solid var(--rule-strong);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.fraga:hover .fraga__text {
+  border-color: var(--paper);
+}
+
+.fraga[aria-selected="true"] .fraga__text {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+
+.fraga:focus-visible {
+  outline: none;
+}
+
+.fraga:focus-visible .fraga__text {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+.facade__marks {
+  display: none;
+}
+
+/* The answer is a note on the drawing: beside the lede on wide screens,
+   under the drawing on narrower ones. */
+.svaren {
+  position: relative;
+  z-index: 3;
+  max-width: 44rem;
+  margin: 1.5rem var(--margin) 0;
+  background: var(--ink);
+  border: 1px solid var(--rule-strong);
+}
+
+@media (min-width: 80rem) {
+  .svaren {
+    position: absolute;
+    top: calc(var(--sky-pad) + 1.88 * var(--h1) + var(--lede-gap) + 0.3rem);
+    right: var(--margin);
+    width: 26.5rem;
+    max-width: none;
+    margin: 0;
+    box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.7);
+  }
+}
+
+.svar {
+  padding: 1.25rem 1.375rem 1.375rem;
+}
+
+.svar[hidden] {
+  display: none;
+}
+
+.svar:focus-visible {
+  outline-offset: -4px;
+}
+
+.svar__fraga {
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.svar__status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.svar__text {
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.kallor {
+  margin-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.kallor li {
+  display: grid;
+  grid-template-columns: 2.1rem 1fr;
+  align-items: start;
+  padding: 0.75rem 0 0.7rem;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.42;
+}
+
+.kallor li > .cite {
+  justify-self: start;
+  margin: 0.1rem 0 0;
+  vertical-align: 0;
+}
+
+.kallor q,
+.kallor .ref {
+  grid-column: 2;
+}
+
+.kallor li > .cite {
+  grid-row: 1;
+}
+
+.kallor q {
+  grid-row: 1;
+  font-size: 1rem;
+  justify-self: start;
+}
+
+.kallor__slut q {
+  opacity: 0.75;
+}
+
+.svar__not,
+.svar__logg {
+  margin-top: 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--paper-2);
+}
+
+.svar__logg {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--paper-3);
+}
+
+.svar__vidare {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-weight: 600;
+  text-decoration-color: var(--rule-strong);
+}
+
+.svar__vidare::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.15rem) rotate(45deg);
+}
+
+.enklare {
+  margin-top: 1rem;
+}
+
+.enklare__knapp {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--rule-strong);
+  background: none;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: border-color 160ms ease;
+}
+
+.enklare__knapp:hover {
+  border-color: var(--paper);
+}
+
+.enklare__knapp[aria-expanded="true"] {
+  border-color: var(--paper);
+}
+
+.enklare__text {
+  margin-top: 0.875rem;
+  padding: 0.875rem 0 0;
+  border-top: 1px dashed var(--rule-strong);
+}
+
+.enklare__text h3 {
+  font-size: 0.9375rem;
+  color: var(--paper-2);
+}
+
+.enklare__text p {
+  margin-top: 0.35rem;
+}
+
+.enklare__fot {
+  font-size: 0.875rem;
+  color: var(--paper-3);
+}
+
+.ritningshuvud {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 1.375rem 0.55rem;
+  border-top: 1px solid var(--rule-strong);
+  font-family: var(--f-mono);
+  font-size: 0.6875rem;
+  color: var(--paper-3);
+}
+
+/* Without the script every answer is shown in turn under the drawing. */
+html:not(.js) .svaren {
+  position: relative;
+  top: auto;
+  right: auto;
+  width: auto;
+  margin: 2rem var(--margin) 0;
+}
+
+html:not(.js) .fragor,
+html:not(.js) .enklare__knapp,
+html:not(.js) [data-sortering],
+html:not(.js) [data-sok] {
+  display: none;
+}
+
+html:not(.js) .svar[hidden],
+html:not(.js) .enklare__text[hidden] {
+  display: block;
+}
+
+html:not(.js) .svar + .svar {
+  border-top: 1px solid var(--rule-strong);
+}
+
+/* Below 64rem the questions become a list under the drawing, with their pins
+   left on the drawing, and the answer follows the list. Phones get the
+   narrow drawing. */
+@media (max-width: 63.99rem) {
+  .facade__marks {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .fmark {
+    position: absolute;
+    left: var(--wx);
+    top: var(--wy);
+    width: 1.25rem;
+    height: 1.125rem;
+    transform: translate(-50%, -50%);
+  }
+
+  .fmark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--paper);
+    background: var(--ink);
+    transform: skewX(calc(var(--slant) * -1));
+  }
+
+  .fragor {
+    position: static;
+    display: grid;
+    gap: 0;
+    max-width: 44rem;
+    margin: 1.5rem var(--margin) 0;
+    border-top: 1px solid var(--rule);
+    pointer-events: auto;
+  }
+
+  .fraga,
+  .fraga--left {
+    position: static;
+    flex-direction: row;
+    transform: none;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .fraga__text {
+    padding: 0;
+    border: 0;
+    background: none;
+    white-space: normal;
+    font-size: 1.0625rem;
+  }
+
+  .fraga[aria-selected="true"] .fraga__text {
+    background: none;
+    color: var(--paper);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .facade {
+    margin-top: 1.25rem;
+  }
+
+  .level {
+    left: 0.5rem;
+    font-size: 0.625rem;
+  }
+
+  .level:nth-child(1) {
+    display: none;
+  }
+
+  .fmark {
+    left: var(--x);
+    top: var(--y);
+  }
+
+  .svaren {
+    margin-top: 1.25rem;
+  }
+
+  .svar {
+    padding: 1.125rem 1.125rem 1.25rem;
+  }
+
+  .ritningshuvud {
+    padding-inline: 1.125rem;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+}
+
+/* -------------------------------------------------------------- documents */
+
+.dok {
+  position: relative;
+  width: 680px;
+  min-height: 962px;
+  padding: 70px 78px 84px;
+  background: var(--page);
+  color: var(--doc-ink);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.25), 0 28px 60px -24px rgb(0 0 0 / 0.75);
+}
+
+.dok ::selection {
+  background: var(--doc-ink);
+  color: var(--page);
+}
+
+.dok .hl {
+  color: inherit;
+}
+
+.dok--avtal {
+  font-family: var(--f-sans);
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.dok__huvud,
+.dok__fot {
+  position: absolute;
+  left: 78px;
+  right: 78px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #55534c;
+}
+
+.dok__huvud {
+  top: 34px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #c9c5b8;
+}
+
+.dok__fot {
+  bottom: 34px;
+}
+
+.dok--avtal .dok__titel {
+  margin: 14px 0 26px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.dok--avtal h3 {
+  margin: 22px 0 6px;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.dok--avtal p {
+  margin-bottom: 6px;
+}
+
+.dok--protokoll {
+  font-family: var(--f-serif);
+  font-size: 15.5px;
+  line-height: 1.48;
+}
+
+.dok__forening {
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dok--protokoll .dok__titel {
+  margin: 8px 0 18px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.dok__fakta {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  margin-bottom: 18px;
+}
+
+.dok__fakta dt {
+  font-weight: 700;
+}
+
+.dok--protokoll h3 {
+  margin: 13px 0 2px;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.dok__signaturer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 34px;
+}
+
+.dok__signaturer p {
+  font-size: 13px;
+}
+
+.dok__signaturer span {
+  display: block;
+  border-top: 1px solid #77746b;
+  padding-top: 2px;
+}
+
+.namn {
+  width: 118px;
+  height: 34px;
+  fill: none;
+  stroke: #24314f;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A scanned page: greyer paper, a little toner, two punched holes. */
+.dok--scan {
+  background-color: var(--scan);
+  background-image:
+    radial-gradient(120% 90% at 50% 40%, transparent 62%, rgb(60 56 44 / 0.12) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .19 0 0 0 0 .16 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: #23231f;
+  text-shadow: 0 0 0.45px rgb(35 35 31 / 0.55);
+}
+
+.dok__hal {
+  position: absolute;
+  left: 26px;
+  top: 27%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12), 0 calc(962px * 0.46) 0 0 var(--ink);
+}
+
+.dok .cite {
+  font-size: 0.8em;
+}
+
+/* --------------------------------------------------------------- the dive */
+
+.kalla {
+  position: relative;
+  padding-top: var(--section-pad);
+}
+
+.kalla__intro {
+  padding-inline: var(--margin);
+  max-width: 62rem;
+}
+
+.kalla__intro p {
+  max-width: 44ch;
+  margin-top: 1.25rem;
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  color: var(--paper-2);
+}
+
+/* Static presentation: also what reduced motion and no script get. */
+.dive {
+  padding: 3rem var(--margin) 0;
+}
+
+.dive__stage {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.dive__wall {
+  display: none;
+}
+
+.dive__world {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.dive__world .dok {
+  flex: 1 1 560px;
+  max-width: 680px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.dive__world .dok--scan {
+  rotate: -0.4deg;
+}
+
+@media (max-width: 40rem) {
+  .dive:not(.is-live) .dok {
+    padding: 56px 26px 64px 40px;
+    font-size: 14.5px;
+  }
+
+  .dive:not(.is-live) :is(.dok__huvud, .dok__fot) {
+    left: 26px;
+    right: 26px;
+  }
+
+  .dive:not(.is-live) .dok__hal {
+    left: 12px;
+    width: 12px;
+    height: 12px;
+  }
+
+  .dive:not(.is-live) .dok__signaturer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.dive__hud {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 44rem;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.dive__ref {
+  display: none;
+}
+
+.steg {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+
+.steg li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  color: var(--paper-2);
+}
+
+.steg li::before {
+  content: "";
+  flex: none;
+  width: 0.75rem;
+  height: 0.7rem;
+  background: var(--paper);
+  border: 1.5px solid var(--paper);
+  transform: skewX(calc(var(--slant) * -1)) translateY(0.05rem);
+}
+
+.dive__regel {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.dive__svar {
+  padding: 1.25rem 1.375rem 1.375rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--ink);
+}
+
+.dive__fraga {
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.dive__svar .svar__logg {
+  margin-top: 0.75rem;
+}
+
+/* The scene, when motion is welcome and the script runs. */
+.dive.is-live {
+  height: 520vh;
+  padding: 0;
+  margin-top: 2rem;
+}
+
+.dive.is-live .dive__stage {
+  position: sticky;
+  top: var(--bar-h);
+  display: block;
+  height: calc(100vh - var(--bar-h));
+  height: calc(100svh - var(--bar-h));
+  overflow: hidden;
+}
+
+.dive.is-live .dive__wall {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dive.is-live .dive__world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+.dive.is-live .dive__world .dok {
+  position: absolute;
+  isolation: isolate;
+  width: 680px;
+  max-width: none;
+  height: 962px;
+  padding: 70px 78px 84px;
+  font-size: 15.5px;
+  rotate: none;
+}
+
+.dive.is-live .dok .hl {
+  background: none;
+}
+
+.pen {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--yellow);
+  clip-path: polygon(var(--cap) 0, 100% 0, calc(100% - var(--cap)) 100%, 0 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.dive.is-live .dok :is(p, h3, dl) {
+  position: relative;
+  z-index: 1;
+}
+
+/* On phones the log lies over the scene: the page in view at the top, the
+   steps at the bottom, and the answer in their place at the end. */
+.dive.is-live .dive__hud {
+  position: absolute;
+  inset: 0;
+  display: block;
+  max-width: none;
+  margin: 0;
+  pointer-events: none;
+}
+
+.dive.is-live .dive__ref {
+  position: absolute;
+  top: 0.75rem;
+  left: var(--margin);
+  display: block;
+  padding: 0.3rem 0.6rem 0.35rem;
+  background: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.8125rem;
+  color: var(--paper-2);
+  transition: opacity 240ms ease;
+}
+
+.dive.is-live .dive__ref.is-borta,
+.dive.is-live .steg.is-borta {
+  opacity: 0;
+}
+
+.dive.is-live .steg {
+  position: absolute;
+  left: var(--margin);
+  right: var(--margin);
+  bottom: 0.75rem;
+  padding: 0.75rem 0.875rem 0.8rem;
+  background: var(--ink);
+  border: 1px solid var(--rule-strong);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  transition: opacity 300ms ease;
+}
+
+.dive.is-live .steg li {
+  opacity: 0.32;
+  transition: opacity 240ms ease;
+}
+
+.dive.is-live .steg li::before {
+  background: var(--ink);
+  transition: background-color 240ms ease;
+}
+
+.dive.is-live .steg li.is-pagar,
+.dive.is-live .steg li.is-klar {
+  opacity: 1;
+}
+
+.dive.is-live .steg li.is-klar::before {
+  background: var(--paper);
+}
+
+.dive.is-live .dive__regel {
+  position: absolute;
+  top: 2.9rem;
+  left: var(--margin);
+  right: var(--margin);
+  padding: 0.5rem 0.75rem 0.55rem;
+  background: var(--ink);
+  border: 1px solid var(--rule-strong);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.dive.is-live .dive__regel.is-synlig {
+  opacity: 1;
+}
+
+.dive.is-live .dive__svar {
+  position: absolute;
+  left: var(--margin);
+  right: var(--margin);
+  bottom: 0.75rem;
+  padding: 1rem 1.125rem 1.125rem;
+  opacity: 0;
+  translate: 0 1rem;
+  transition: opacity 320ms ease, translate 420ms var(--ease-out);
+  box-shadow: 0 28px 60px -20px rgb(0 0 0 / 0.8);
+}
+
+.dive.is-live .dive__svar.is-synlig {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.dive.is-live [data-pin] {
+  transition: opacity 200ms ease, scale 280ms var(--ease-out);
+}
+
+.dive.is-live [data-pin]:not(.is-synlig) {
+  opacity: 0;
+  scale: 0.6;
+}
+
+.dive.is-live [data-pin].is-synlig {
+  opacity: 1;
+  scale: 1;
+}
+
+/* On wide screens the log is a column of its own beside the scene: the
+   page in view, the steps, the rule, and at the end the answer. */
+@media (min-width: 64rem) {
+  .dive.is-live .dive__hud {
+    inset: 1.25rem auto 1.25rem var(--margin);
+    width: min(25rem, 30vw);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .dive.is-live .dive__ref,
+  .dive.is-live .steg,
+  .dive.is-live .dive__regel {
+    position: static;
+  }
+
+  .dive.is-live .steg {
+    width: 100%;
+    padding: 1rem 1.125rem 1.05rem;
+    font-size: 0.9375rem;
+  }
+
+  .dive.is-live .steg.is-borta {
+    opacity: 1;
+  }
+
+  .dive.is-live .dive__regel {
+    font-size: 0.9375rem;
+  }
+
+  .dive.is-live .dive__svar {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1.125rem 1.25rem 1.25rem;
+  }
+}
+
+/* ------------------------------------------------------------- the legend */
+
+.legend {
+  padding: var(--section-pad) var(--margin) 0;
+}
+
+.legend h2 {
+  max-width: 19ch;
+}
+
+.legend__lede {
+  max-width: 46ch;
+  margin-top: 1.25rem;
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  color: var(--paper-2);
+}
+
+.legend__lista {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.legend__rad {
+  display: grid;
+  grid-template-columns: minmax(12rem, 22rem) 1fr;
+  gap: 0.75rem 2.5rem;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.legend__rad dt {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.legend__rad dd {
+  max-width: 54ch;
+  color: var(--paper-2);
+  text-wrap: pretty;
+}
+
+.lmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 6.5rem;
+  min-height: 3.5rem;
+}
+
+.lmark__slut {
+  font-family: var(--f-garamond);
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--paper-2);
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--paper);
+}
+
+.lmark__egen {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--paper-2);
+  padding-top: 0.35rem;
+  border-top: 1px dashed var(--rule-strong);
+}
+
+.lmark__utkast {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  width: 3.75rem;
+  padding: 0.55rem 0.5rem;
+  border: 1px solid var(--rule-strong);
+}
+
+.lmark__utkast i {
+  height: 2px;
+  background: var(--paper-3);
+}
+
+.lmark__utkast i:nth-child(2) {
+  width: 70%;
+}
+
+.lmark__utkast::after {
+  content: "";
+  position: absolute;
+  left: -0.4rem;
+  right: -0.4rem;
+  top: 50%;
+  height: 1.5px;
+  background: var(--paper);
+  transform: rotate(-24deg);
+}
+
+@media (max-width: 47.99rem) {
+  .legend__rad {
+    grid-template-columns: 1fr;
+  }
+
+  .legend__rad dt {
+    gap: 1rem;
+  }
+
+  .lmark {
+    width: 4.75rem;
+    justify-content: flex-start;
+  }
+}
+
+/* ------------------------------------------------------------ the archive */
+
+.arkiv {
+  padding: var(--section-pad) var(--margin) 0;
+}
+
+.arkiv__text {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 46rem;
+}
+
+.arkiv__text p {
+  max-width: 52ch;
+  color: var(--paper-2);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+}
+
+.sortering {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(6rem, 14vw, 13rem) minmax(0, 1fr);
+  align-items: center;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  max-width: 76rem;
+}
+
+.sortering__in {
+  grid-column: 1;
+}
+
+.sortering__ut {
+  grid-column: 3;
+}
+
+.sortering h3 {
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule-strong);
+  font-size: 0.9375rem;
+  color: var(--paper-2);
+}
+
+.filer {
+  display: grid;
+  margin-top: 0.4rem;
+}
+
+.filer li {
+  padding: 0.38rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--f-mono);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--paper-2);
+  overflow-wrap: anywhere;
+}
+
+.hyllor {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+
+.hylla h4 {
+  margin: 0.75rem 0 0.2rem;
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+
+.hylla li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.45rem 0 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.35;
+  transition: opacity 160ms ease;
+}
+
+.hylla__namn {
+  font-size: 1rem;
+  font-weight: 550;
+}
+
+.hylla__meta {
+  font-size: 0.875rem;
+  color: var(--paper-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.hylla__status {
+  font-size: 0.875rem;
+  color: var(--paper-2);
+}
+
+.hylla__slut .hylla__namn {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+/* Beside the uploads, one line per handling, so the whole archive fits on
+   one screen next to the pile it came from. */
+@media (min-width: 48rem) {
+  .hylla h4 {
+    margin: 0.9rem 0 0.1rem;
+  }
+
+  .hylla li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.25rem;
+    align-items: baseline;
+    padding: 0.4rem 0;
+  }
+
+  .hylla__meta {
+    text-align: right;
+  }
+
+  .hylla__status {
+    grid-column: 1 / -1;
+  }
+}
+
+.sortering__linjer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1;
+  stroke-opacity: 0.3;
+}
+
+.sortering__linjer path {
+  transition: stroke-opacity 160ms ease;
+}
+
+.filer li {
+  transition: opacity 160ms ease, color 160ms ease;
+}
+
+.sortering.har-aktiv .filer li:not(.is-aktiv),
+.sortering.har-aktiv .hylla li:not(.is-aktiv) {
+  opacity: 0.4;
+}
+
+.sortering.har-aktiv .sortering__linjer path:not(.is-aktiv) {
+  stroke-opacity: 0.1;
+}
+
+.sortering .is-aktiv {
+  color: var(--paper);
+}
+
+.sortering__linjer path.is-aktiv {
+  stroke-opacity: 1;
+}
+
+.noter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  color: var(--paper-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.noter li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.noter li::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1.5px solid var(--paper-3);
+  transform: skewX(calc(var(--slant) * -1));
+}
+
+.sok {
+  margin-top: clamp(4rem, 8vw, 6rem);
+  max-width: 50rem;
+}
+
+.sok label {
+  display: block;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.sok__rad {
+  margin-top: 0.5rem;
+  border-bottom: 1.5px solid var(--paper);
+}
+
+.sok input {
+  width: 100%;
+  padding: 0.5rem 0 0.6rem;
+  border: 0;
+  background: none;
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  caret-color: var(--paper);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.sok input::placeholder {
+  color: var(--paper-3);
+  opacity: 1;
+}
+
+.sok input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.sok__rad:focus-within {
+  outline: 2px solid var(--paper);
+  outline-offset: 6px;
+}
+
+.sok__forslag {
+  margin-top: 0.875rem;
+  color: var(--paper-2);
+}
+
+.sok__forslag button {
+  min-height: 2.75rem;
+  padding: 0 0.15rem;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--rule-strong);
+}
+
+.sok__forslag button:hover {
+  text-decoration-color: currentColor;
+}
+
+.sok__antal {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2rem;
+  margin-top: 0.875rem;
+  font-size: 1.0625rem;
+  color: var(--paper-2);
+}
+
+.sok__antal .ordmarke {
+  height: 1.15em;
+  translate: 0 -0.08em;
+}
+
+.sok__traffar li {
+  padding: 0.9rem 0 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.traff__huvud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+}
+
+.traff__titel {
+  font-weight: 650;
+}
+
+.traff__meta {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--paper-3);
+}
+
+.traff__rad {
+  margin-top: 0.4rem;
+  max-width: 62ch;
+  color: var(--paper-2);
+  line-height: 1.6;
+}
+
+.traff__rad mark {
+  color: var(--doc-ink);
+}
+
+@media (max-width: 47.99rem) {
+  .sortering {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .sortering__in,
+  .sortering__ut {
+    grid-column: 1;
+  }
+
+  .sortering__linjer {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------------- the house */
+
+.huset {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding: var(--section-pad) var(--margin) 0;
+}
+
+.huset__bild img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1672 / 941;
+  object-fit: cover;
+}
+
+.huset__bild figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--paper-3);
+}
+
+.huset__text {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.huset__text > p {
+  max-width: 46ch;
+  color: var(--paper-2);
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+
+.styrelser {
+  display: grid;
+  border-top: 1px solid var(--rule);
+}
+
+.styrelser li {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  gap: 0.2rem 0.75rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.45;
+}
+
+.styrelser__ar {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.styrelser q {
+  justify-self: start;
+}
+
+.styrelser .ref {
+  grid-column: 2;
+  margin-top: 0;
+}
+
+@media (max-width: 63.99rem) {
+  .huset {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* -------------------------------------------------------------- the close */
+
+.slut {
+  position: relative;
+  display: grid;
+  background: var(--paper);
+  margin-top: var(--section-pad);
+  min-height: min(56.25vw, 52rem);
+  overflow: hidden;
+  color: var(--ink);
+}
+
+.slut__bild,
+.slut__text {
+  grid-area: 1 / 1;
+}
+
+.slut__bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+.slut__text {
+  z-index: 1;
+  align-self: start;
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  width: min(38rem, calc(100% - 2 * var(--margin)));
+  margin-top: clamp(3rem, 9vw, 8rem);
+  text-align: center;
+}
+
+.slut__text h2 {
+  font-size: clamp(2.25rem, 1.2rem + 3.8vw, 5rem);
+}
+
+.slut__text p {
+  max-width: 40ch;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.slut ::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.slut :focus-visible {
+  outline-color: var(--ink);
+}
+
+.knapp {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.7rem 1.6rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.125rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.knapp:hover {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.slut__kontakt {
+  font-size: 1rem !important;
+}
+
+.slut__kontakt a {
+  text-decoration-color: rgb(25 25 22 / 0.5);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 47.99rem) {
+  .slut {
+    min-height: 40rem;
+  }
+
+  .slut__bild img {
+    object-position: 46% 50%;
+  }
+}
+
+/* ------------------------------------------------------------------ foot */
+
+.fot {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.5rem 3rem;
+  align-items: start;
+  padding: clamp(3rem, 6vw, 5rem) var(--margin) 3rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.875rem;
+  color: var(--paper-3);
+}
+
+.ordmarke--fot {
+  height: 1.5rem;
+  color: var(--paper);
+}
+
+.fot__text {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 64ch;
+}
+
+@media (max-width: 47.99rem) {
+  .fot {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ------------------------------------------------------------------ 404 */
+
+.inga {
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+  min-height: calc(100svh - var(--bar-h));
+  padding: 3rem var(--margin) 5rem;
+}
+
+.inga h1 {
+  font-size: clamp(2.875rem, 0.85rem + 6.2vw, 6rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+}
+
+.inga p {
+  max-width: 40ch;
+  font-size: 1.1875rem;
+  color: var(--paper-2);
+}
+
+.inga__lankar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+/* ----------------------------------------------------------------- print */
+
+@media print {
+  :root {
+    --ink: #fff;
+    --paper: #111;
+    --paper-2: #222;
+    --paper-3: #444;
+    --rule: #bbb;
+    --rule-strong: #888;
+  }
+
+  body {
+    background: #fff;
+    color: #111;
+  }
+
+  .bar,
+  .hero__swifts,
+  .facade__levels,
+  .fragor,
+  .dive__wall,
+  .sok,
+  .slut__bild,
+  .skip {
+    display: none !important;
+  }
+
+  .svaren {
+    position: static !important;
+    width: auto !important;
+    margin: 1rem 0 !important;
+    box-shadow: none;
+  }
+
+  .svar[hidden] {
+    display: block !important;
+  }
+
+  .slut {
+    color: #111;
+    min-height: 0;
+  }
+
+  .dok {
+    box-shadow: none;
+    border: 1px solid #ccc;
+    break-inside: avoid;
+  }
+}
