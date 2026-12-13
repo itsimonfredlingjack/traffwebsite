@@ -7,7 +7,7 @@ import { ARKIV, datum, visningsnamn } from './arkiv.js';
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const lower = (text) => text.toLocaleLowerCase('sv');
 
-function marked(text, words) {
+function marked(text, words, className = 'hl') {
   const out = document.createDocumentFragment();
   // Mark the whole word a match sits in: ”tornseglaren”, not ”tornseglare|n”.
   const pattern = new RegExp(`([\\p{L}\\p{N}]*(?:${words.map(escape).join('|')})[\\p{L}\\p{N}]*)`, 'giu');
@@ -15,7 +15,7 @@ function marked(text, words) {
     if (!part) return;
     if (i % 2) {
       const mark = document.createElement('mark');
-      mark.className = 'hl';
+      mark.className = className;
       mark.textContent = part;
       out.append(mark);
     } else {
@@ -59,7 +59,9 @@ export function initSok(form) {
       head.className = 'traff__huvud';
       const title = document.createElement('span');
       title.className = 'traff__titel';
-      title.append(marked(name, words));
+      // Yellow is for words in the document itself; a match in its name
+      // is underlined instead.
+      title.append(marked(name, words, 'traff__namnord'));
       const meta = document.createElement('span');
       meta.className = 'traff__meta';
       meta.textContent = `${doc.grupp} · ${datum(doc.datum)}`;
