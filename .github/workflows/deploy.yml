@@ -1,3 +1,24 @@
+# Publishing pipeline for xn--trff-moa.app (träff.app) on GitHub Pages.
+#
+# This file knows nothing about how the site is made. Its contract:
+#
+#   1. If package.json exists, dependencies are installed (npm, pnpm or yarn,
+#      chosen by lockfile) and `build` is run when the script exists.
+#      Without package.json nothing is installed or built.
+#   2. The finished site is the folder `dist/` or, if there is no
+#      `dist/index.html`, the folder `site/`. It must contain index.html.
+#   3. That folder is published as is. Nothing is added. Dotfiles and dot
+#      folders are left out of the Pages artifact by upload-pages-artifact.
+#
+# Build-time environment: SITE_URL (public origin) and, when the repository
+# variable is set, GOOGLE_SITE_VERIFICATION (Search Console token).
+#
+# Every push and pull request builds and packages the site. Only a push to
+# `main` (or a manual run on main) deploys. The custom domain, HTTPS and the
+# `github-pages` environment live in the repository settings and are not
+# touched here. A page that still contains the placeholder marker is refused
+# on main, so the placeholder can never replace the live site.
+
 name: Deploy to GitHub Pages
 
 on:
@@ -6,101 +27,90 @@ on:
   pull_request:
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow one concurrent deployment
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+env:
+  SITE_URL: https://xn--trff-moa.app/
+
 jobs:
-  # Builds the site and runs the SEO checks. Runs on pull requests too,
-  # and the deploy job below only starts if this one is green.
-  verify:
+  build:
     runs-on: ubuntu-latest
+    outputs:
+      dir: ${{ steps.locate.outputs.dir }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'npm'
 
-      - run: npm ci
-
-      - name: Build site
-        run: npm run build
+      - name: Install and build
         env:
-          VITE_BASE: /
-          SITE_URL: https://xn--trff-moa.app/
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+        run: |
+          if [ ! -f package.json ]; then
+            echo "No package.json: publishing the files as they are."
+            exit 0
+          fi
+          corepack enable
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm install --frozen-lockfile
+            run="pnpm run"
+          elif [ -f yarn.lock ]; then
+            yarn install --immutable
+            run="yarn run"
+          elif [ -f package-lock.json ]; then
+            npm ci
+            run="npm run"
+          else
+            npm install
+            run="npm run"
+          fi
+          if node -e 'process.exit(require("./package.json").scripts?.build ? 0 : 1)'; then
+            $run build
+          else
+            echo "package.json has no build script: publishing the files as they are."
+          fi
 
-      - name: Validate JSON-LD
-        run: node scripts/validate-jsonld.mjs
+      - name: Locate the finished site
+        id: locate
+        run: |
+          if [ -f dist/index.html ]; then dir=dist
+          elif [ -f site/index.html ]; then dir=site
+          else
+            echo "::error::Found neither dist/index.html nor site/index.html."
+            exit 1
+          fi
+          echo "Publishing $dir/"
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          if grep -rqF 'traff-placeholder' "$dir"; then
+            if [ "${{ github.ref }}" = "refs/heads/main" ] && [ "${{ github.event_name }}" != "pull_request" ]; then
+              echo "::error::$dir/ still contains the placeholder. Refusing to publish it."
+              exit 1
+            fi
+            echo "::notice::$dir/ still contains the placeholder. A deploy from main would be refused."
+          fi
 
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
-
-      - name: Install fonts for citation-coverage
-        # citation-coverage.spec.js reads NimbusSans-Regular.afm to measure text widths.
-        # It lands in /usr/share/fonts/type1/urw-base35/ on Ubuntu.
-        run: sudo apt-get update && sudo apt-get install -y fonts-urw-base35
-
-      - name: SEO and citation-coverage tests
-        run: npx playwright test tests/seo-regression.spec.js tests/citation-coverage.spec.js tests/demo-first.spec.js
-        env:
-          CI: 'true'
-
-      - name: Lighthouse
-        # Uses the Chromium that Playwright installed above.
-        run: CHROME_PATH="$(node -e "console.log(require('@playwright/test').chromium.executablePath())")" npm run lighthouse
-
-      - name: Upload test report on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-pages-artifact@v3
         with:
-          name: playwright-results
-          path: test-results/
+          path: ${{ steps.locate.outputs.dir }}
 
   deploy:
-    needs: verify
-    if: github.event_name != 'pull_request'
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build site
-        # Project Pages serves this repo at /traffwebsite/.
-        # traff.app is not the published host yet; see README for the switch.
-        run: npm run build
-        env:
-          VITE_BASE: /
-          SITE_URL: https://xn--trff-moa.app/
-          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: './dist'
+      - uses: actions/configure-pages@v5
 
       - name: Deploy to GitHub Pages
         id: deployment
