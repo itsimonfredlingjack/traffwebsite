@@ -1,29 +1,13 @@
 {
   "name": "traff-website",
   "private": true,
-  "version": "0.0.0",
+  "description": "The public website for Träff, published from dist/ by .github/workflows/deploy.yml.",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist/server && node scripts/prerender.js",
-    "preview": "vite preview",
-    "test:seo": "playwright test",
-    "lighthouse": "node scripts/lighthouse-check.mjs"
-  },
-  "dependencies": {
-    "lucide-react": "^1.24.0",
-    "pdfjs-dist": "^6.1.200",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7"
-  },
-  "devDependencies": {
-    "@playwright/test": "^1.63.0",
-    "@vitejs/plugin-react": "^6.0.3",
-    "axe-core": "^4.13.0",
-    "lighthouse": "^13.5.0",
-    "playwright": "^1.63.0",
-    "schema-dts": "^2.0.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.1.1"
+    "build": "node tools/build.mjs",
+    "check": "node tools/verify-quotes.mjs"
   }
 }
