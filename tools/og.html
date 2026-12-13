@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<!-- The share image, site/og.png, drawn at 1200 x 630. Rendered with a
+     headless browser at that window size, for example:
+     google-chrome --headless=new --hide-scrollbars --window-size=1200,630 \
+       --screenshot=site/og.png tools/og.html
+     The sentence is quoted from the 2019 minutes in site/js/arkiv.js. -->
+<style>
+@font-face { font-family: "Familjen Grotesk"; src: url("../site/fonts/familjen-grotesk.woff2") format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Arkivserif"; src: url("../site/fonts/arkivserif-regular.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Arkivserif"; src: url("../site/fonts/arkivserif-bold.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Arkivmono"; src: url("../site/fonts/arkivmono-regular.woff2") format("woff2"); font-weight: 400; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body {
+  position: relative;
+  background: #191916;
+  color: #f4f1e7;
+  font-family: "Familjen Grotesk", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.mark { position: absolute; left: 64px; top: 62px; width: 236px; fill: #f4f1e7; }
+.mark .ordmarke__streck { fill: #ffcf16; }
+.rad {
+  position: absolute; left: 64px; top: 236px; width: 360px;
+  font-size: 50px; font-weight: 700; line-height: 0.98; letter-spacing: -0.03em;
+}
+.ref {
+  position: absolute; left: 64px; bottom: 58px;
+  font-family: "Arkivmono", monospace; font-size: 17px; color: rgb(244 241 231 / 0.62);
+}
+.sida {
+  position: absolute; left: 488px; top: 64px; width: 780px; height: 640px;
+  padding: 50px 64px 0 58px;
+  background: #e8e4d8;
+  color: #1d1d1a;
+  font-family: "Arkivserif", serif;
+  rotate: -0.6deg;
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.25), 0 30px 60px -24px rgb(0 0 0 / 0.8);
+}
+.forening { font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; color: #3b3a35; }
+.titel { margin-top: 10px; font-size: 27px; font-weight: 700; }
+.par { margin-top: 30px; font-size: 25px; font-weight: 700; }
+.text { margin-top: 8px; font-size: 27px; line-height: 1.5; }
+.blek { margin-top: 26px; font-size: 25px; font-weight: 700; opacity: 0.45; }
+.hl {
+  --cap: 0.3em;
+  background:
+    linear-gradient(to bottom right, transparent 50%, #ffcf16 50%) left / var(--cap) 100% no-repeat,
+    linear-gradient(#ffcf16, #ffcf16) center / calc(100% - 2 * var(--cap) + 1px) 100% no-repeat,
+    linear-gradient(to top left, transparent 50%, #ffcf16 50%) right / var(--cap) 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0.06em 0.34em;
+  margin-inline: -0.16em;
+}
+.cite {
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.6em; height: 1.22em; margin-inline: 0.28em 0.1em; padding-inline: 0.2em;
+  color: #191916; font-family: "Familjen Grotesk", sans-serif; font-size: 0.74em; font-weight: 700; line-height: 1;
+  vertical-align: 0.32em;
+}
+.cite::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: #ffcf16; transform: skewX(-14deg);
+}
+</style>
+</head>
+<body>
+<svg class="mark" viewBox="0 0 491 186"><path d="M7 12H143L136 40H93V177H61V40H0Z"/><path d="M114 177V59H143V82C149 66 167 56 191 58L184 87C160 84 144 98 144 122V177Z"/><path fill-rule="evenodd" d="M196 96C199 71 219 56 251 56C284 56 303 72 303 102V177H275V159C267 172 252 180 232 180C207 180 191 166 191 145C191 121 209 110 236 107L274 103V100C274 86 266 79 250 79C236 79 227 85 225 96ZM274 123L243 127C227 129 220 133 220 143C220 152 227 157 240 157C260 157 274 144 274 126Z"/><path d="M333 177V84H310L316 59H333V53C333 22 351 6 382 6H398L392 31H386C370 31 363 38 363 53V59H405V51C405 20 423 4 454 4H480L474 29H458C442 29 435 36 435 51V59H489L483 84H435V177H405V84H363V177Z"/><path class="ordmarke__streck" d="M214 12H244L237 40H207Z M262 12H292L285 40H255Z"/></svg>
+<p class="rad">Det står någonstans. Träff visar var.</p>
+<p class="ref">Styrelseprotokoll 2019-05-14, s. 1</p>
+<div class="sida">
+  <p class="forening">Bostadsrättsföreningen Lindgården</p>
+  <p class="titel">Protokoll fört vid styrelsemöte</p>
+  <p class="par">§ 4 Tornseglare under takfoten</p>
+  <p class="text">Tornseglare häckar under takfoten på norra fasaden. Styrelsen beslutade att bona ska bevaras och att <span class="hl">arbeten på norra takfallet får påbörjas först när den sista tornseglaren har lämnat boet</span><span class="cite">2</span>.</p>
+  <p class="blek">§ 5 Gården</p>
+</div>
+</body>
+</html>

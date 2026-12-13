@@ -318,6 +318,9 @@ function createScene(dive) {
     const read = span(p, T.read);
     const dim = 1 - 0.6 * smooth(read) - 0.25 * smooth(span(p, T.out));
     const domAlpha = clamp((s - 0.1) / 0.04);
+    // Close to a page, and once the second quote is marked, the rest of the
+    // wall gives way: only the two documents the answer rests on stay.
+    const wall = 1 - Math.max(smooth(clamp((s - 0.28) / 0.25)), smooth(span(p, [T.pen2[1], T.out[0] + 0.02])));
     const readSet = slots.read.map(([c, r]) => r * cols + c);
     const special = new Set([slots.contract[1] * cols + slots.contract[0], slots.minutes[1] * cols + slots.minutes[0]]);
 
@@ -334,8 +337,8 @@ function createScene(dive) {
         const y = oy + r * CELL_H * s;
         const isRead = readSet.indexOf(i);
         const lit = isRead >= 0 && read * readSet.length > isRead + 0.15;
-        let alpha = isRead >= 0 ? 1 : dim;
-        if (special.has(i)) alpha *= 1 - domAlpha;
+        const own = special.has(i);
+        const alpha = own ? 1 - domAlpha : (isRead >= 0 ? 1 : dim) * wall;
 
         if (alpha > 0.01) drawThumb(thumb(i), x, y, s, alpha);
 
@@ -344,7 +347,7 @@ function createScene(dive) {
           const glow = clamp(1 - Math.abs(d * 1.1 - sweep * 1.2 + 0.05) * 6);
           if (glow > 0) outlinePage(x, y, s, glow, 1.5);
         }
-        if (lit && p < T.out[1]) outlinePage(x, y, s, 1 - span(p, [T.dive1[0], T.dive1[0] + 0.06]) * 0.4, 2);
+        if (lit && p < T.out[1]) outlinePage(x, y, s, (1 - span(p, [T.dive1[0], T.dive1[0] + 0.06]) * 0.4) * (own ? 1 : wall), 2);
       }
     }
   }
@@ -470,6 +473,12 @@ function createScene(dive) {
   ro.observe(stage);
 
   addEventListener('scroll', request, { passive: true });
+  // On paper the log reads as finished, whatever the scroll position.
+  const finishLog = () => steps.forEach((li, i) => {
+    li.textContent = stepText[i];
+  });
+  addEventListener('beforeprint', finishLog);
+  addEventListener('afterprint', request);
   document.fonts?.ready.then(() => {
     layout();
     request();
@@ -480,6 +489,8 @@ function createScene(dive) {
   return {
     destroy() {
       removeEventListener('scroll', request);
+      removeEventListener('beforeprint', finishLog);
+      removeEventListener('afterprint', request);
       io.disconnect();
       ro.disconnect();
       for (const pen of world.querySelectorAll('.pen')) pen.remove();

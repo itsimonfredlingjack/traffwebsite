@@ -1,0 +1,13 @@
+{
+  "name": "traff-website",
+  "private": true,
+  "description": "The public website for Träff, published from dist/ by .github/workflows/deploy.yml.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/verify-quotes.mjs"
+  }
+}

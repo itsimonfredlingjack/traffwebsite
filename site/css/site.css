@@ -788,12 +788,14 @@ q.hl::after {
 
 .ritningshuvud {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0 1rem;
+  white-space: nowrap;
   padding: 0.5rem 1.375rem 0.55rem;
   border-top: 1px solid var(--rule-strong);
   font-family: var(--f-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   color: var(--paper-3);
 }
 
@@ -896,7 +898,7 @@ html:not(.js) .svar + .svar {
 
   .level {
     left: 0.5rem;
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
   }
 
   .level:nth-child(1) {
@@ -1382,12 +1384,16 @@ html:not(.js) .svar + .svar {
    page in view, the steps, the rule, and at the end the answer. */
 @media (min-width: 64rem) {
   .dive.is-live .dive__hud {
-    inset: 1.25rem auto 1.25rem var(--margin);
-    width: min(25rem, 30vw);
+    z-index: 2;
+    inset: 0 auto 0 0;
+    width: calc(var(--margin) + min(25rem, 30vw) + 1.5rem);
+    padding: 1.25rem 1.5rem 1.25rem var(--margin);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
+    background: var(--ink);
+    border-right: 1px solid var(--rule);
   }
 
   .dive.is-live .dive__ref,
@@ -1411,10 +1417,11 @@ html:not(.js) .svar + .svar {
   }
 
   .dive.is-live .dive__svar {
-    left: 0;
-    right: 0;
-    bottom: 0;
+    left: var(--margin);
+    right: 1.5rem;
+    bottom: 1.25rem;
     padding: 1.125rem 1.25rem 1.25rem;
+    box-shadow: none;
   }
 }
 
@@ -1474,8 +1481,9 @@ html:not(.js) .svar + .svar {
 }
 
 .lmark__slut {
+  white-space: nowrap;
   font-family: var(--f-garamond);
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--paper-2);
   text-decoration-thickness: 1.5px;
@@ -1642,19 +1650,22 @@ html:not(.js) .svar + .svar {
     margin: 0.9rem 0 0.1rem;
   }
 
+  /* Name and date share the line when both fit; otherwise the date drops
+     under the name, as on a phone. */
   .hylla li {
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
+    gap: 0.1rem 1.25rem;
     padding: 0.4rem 0;
   }
 
-  .hylla__meta {
-    text-align: right;
+  .hylla__namn {
+    flex: 1 1 auto;
   }
 
   .hylla__status {
-    grid-column: 1 / -1;
+    flex-basis: 100%;
   }
 }
 
@@ -1955,7 +1966,9 @@ html:not(.js) .svar + .svar {
 }
 
 .slut__text h2 {
+  max-width: 11ch;
   font-size: clamp(2.25rem, 1.2rem + 3.8vw, 5rem);
+  text-wrap: balance;
 }
 
 .slut__text p {
@@ -2071,6 +2084,22 @@ html:not(.js) .svar + .svar {
   align-items: center;
 }
 
+.inga .knapp {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.inga .knapp:hover {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--paper);
+}
+
+.inga__lankar a:not(.knapp) {
+  color: var(--paper);
+  font-size: 1.125rem;
+}
+
 /* ----------------------------------------------------------------- print */
 
 @media print {
@@ -2112,12 +2141,99 @@ html:not(.js) .svar + .svar {
 
   .slut {
     color: #111;
+    background: none;
     min-height: 0;
+  }
+
+  .cite,
+  .smark i {
+    color: #111;
   }
 
   .dok {
     box-shadow: none;
     border: 1px solid #ccc;
     break-inside: avoid;
+  }
+
+  /* The drawing is paper line on ink; on paper it prints as ink line. */
+  .facade__drawing {
+    filter: invert(1);
+  }
+
+  .facade__marks {
+    display: none !important;
+  }
+
+  /* The scroll scene prints as its static version: both pages, the log and
+     the answer. The script's inline positions are overridden. */
+  .dive.is-live {
+    height: auto;
+    margin-top: 0;
+    padding: 2rem 0 0;
+  }
+
+  .dive.is-live .dive__stage {
+    position: static;
+    display: grid;
+    gap: 1.5rem;
+    height: auto;
+    overflow: visible;
+  }
+
+  .dive.is-live .dive__world {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    width: auto;
+    height: auto;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .dive.is-live .dive__world .dok {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    flex: 1 1 45%;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    padding: 2rem 2rem 2.5rem;
+    font-size: 11pt;
+  }
+
+  .dive.is-live .dok .hl {
+    background:
+      linear-gradient(to bottom right, transparent 50%, var(--yellow) 50%) left / var(--cap) 100% no-repeat,
+      linear-gradient(var(--yellow), var(--yellow)) center / calc(100% - 2 * var(--cap) + 1px) 100% no-repeat,
+      linear-gradient(to top left, transparent 50%, var(--yellow) 50%) right / var(--cap) 100% no-repeat;
+  }
+
+  .pen,
+  .dive__ref {
+    display: none !important;
+  }
+
+  .dive.is-live .dive__hud {
+    position: static;
+    display: grid;
+    gap: 1rem;
+    width: auto;
+  }
+
+  .dive.is-live :is(.steg, .dive__regel, .dive__svar) {
+    position: static;
+    width: auto;
+    opacity: 1;
+    translate: none;
+    box-shadow: none;
+  }
+
+  .dive.is-live .steg li,
+  .dive.is-live [data-pin] {
+    opacity: 1 !important;
+    scale: 1 !important;
   }
 }
