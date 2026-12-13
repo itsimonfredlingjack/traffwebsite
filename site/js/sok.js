@@ -1,11 +1,14 @@
-// Search in Brf Lindgården's archive, in the file names, the dates and the
-// text of the twelve documents written for this page. The words found are
-// marked in yellow because they stand verbatim in the document.
+// Search in Brf Lindgården's archive: the uploaded file names, the names
+// Träff gives them, the dates and the text of the twelve documents written
+// for this page. Words found in a document's text are marked in yellow
+// because they stand verbatim in the document; a match in a name is
+// underlined.
 
 import { ARKIV, datum, visningsnamn } from './arkiv.js';
 
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const lower = (text) => text.toLocaleLowerCase('sv');
+// NFC first, so that å, ä and ö typed or pasted in decomposed form still match.
+const lower = (text) => text.normalize('NFC').toLocaleLowerCase('sv');
 
 function marked(text, words, className = 'hl') {
   const out = document.createDocumentFragment();
@@ -30,7 +33,7 @@ export function search(query) {
   if (!words.length) return null;
   return ARKIV.map((doc) => {
     const name = visningsnamn(doc.fil);
-    const hay = lower([name, doc.datum, datum(doc.datum), ...doc.text].join('\n'));
+    const hay = lower([doc.fil, name, doc.datum, datum(doc.datum), ...doc.text].join('\n'));
     if (!words.every((word) => hay.includes(word))) return null;
     const passages = doc.text.filter((text) => words.some((word) => lower(text).includes(word)));
     return { doc, name, passages: passages.slice(0, 2) };
@@ -64,7 +67,12 @@ export function initSok(form) {
       title.append(marked(name, words, 'traff__namnord'));
       const meta = document.createElement('span');
       meta.className = 'traff__meta';
-      meta.textContent = `${doc.grupp} · ${datum(doc.datum)}`;
+      // When a word matches only the uploaded file name, show that name too:
+      // "IMG_4471" matches IMG_4471.pdf, which the archive lists as "IMG 4471".
+      if (words.some((word) => lower(doc.fil).includes(word) && !lower(name).includes(word))) {
+        meta.append(marked(doc.fil, words, 'traff__namnord'), ' · ');
+      }
+      meta.append(`${doc.grupp} · ${datum(doc.datum)}`);
       head.append(title, meta);
       li.append(head);
       for (const text of passages) {

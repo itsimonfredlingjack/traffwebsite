@@ -27,9 +27,11 @@ if (token && !/^[\w-]+$/.test(token)) {
   process.exit(1);
 }
 const index = new URL('index.html', dist);
-const html = readFileSync(index, 'utf8').replace(
-  /<!-- google-site-verification -->\n?/,
-  token ? `<meta name="google-site-verification" content="${token}">\n` : '',
-);
-writeFileSync(index, html);
+const marker = /<!-- google-site-verification -->\n?/;
+const source = readFileSync(index, 'utf8');
+if (token && !marker.test(source)) {
+  console.error('GOOGLE_SITE_VERIFICATION is set, but index.html has no <!-- google-site-verification --> line to replace.');
+  process.exit(1);
+}
+writeFileSync(index, source.replace(marker, token ? `<meta name="google-site-verification" content="${token}">\n` : ''));
 console.log(`dist/ is ready${token ? ', with the Search Console tag' : ''}.`);

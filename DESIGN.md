@@ -222,7 +222,7 @@ Document internals use their own quiet greys inside the page only (`doc-header` 
 ### Named Rules
 **The Verbatim Rule.** Yellow appears only where the words stand verbatim in an original document, or on the wordmark's ä strokes. Never for emphasis, buttons, links, hover, focus, headings, or status that is not about a quote. If a sentence is Träff's own, it is not yellow.
 
-**The Checked Quote Rule.** Every element with the class `hl` in a page's HTML must carry `data-doc="<id>"`, and its text must occur word for word in that document's text in `site/js/arkiv.js`. `tools/verify-quotes.mjs` checks this (`npm run check`) and `tools/build.mjs` stops the build on any mismatch. To add a quote, write it into the document in `arkiv.js` first, then quote it.
+**The Checked Quote Rule.** Every element with the class `hl` in the site's HTML must carry `data-doc="<id>"`, and its text must occur word for word in that document's text in `site/js/arkiv.js`, beginning and ending on whole words. Where the site also shows the document as a page (`<article data-doc-id="<id>">`), the quote must stand word for word on that page too. `tools/verify-quotes.mjs` checks this (`npm run check`), and `tools/build.mjs` stops the build on any mismatch, on a highlight it cannot read, or when it finds no highlights at all. To add a quote, write it into the document in `arkiv.js` (and on its page, if shown) first, then quote it. A quote cut so that it changes the meaning, such as one that drops a "not", still needs a human eye.
 
 **The Paper Is Material Rule.** Paper is a material (documents, drawn line, the courtyard plate) or the fill of the one control that matters in a region. It is never a decorative band or a card background on ink.
 
@@ -327,7 +327,7 @@ The yellow pen behind the exact words, ink text, slanted caps on every line. In 
 A definition list of the marks, one hairline row each: a 6.5rem sample on the left (the real mark, at 2.6rem for status marks), the name in 650, the meaning in paper-2. It is the key to every mark the site uses; any new mark must be added here.
 
 ### Archive diagram and search
-Uploaded file names (Arkivmono, hairline rows) on the left, the sorted archive (grouped shelves) on the right, joined by paper curves at 30% opacity; hovering a row isolates its line and dims the rest to 40%. The search field is a bare input over a 1.5px paper underline with a focus ring around the row; results mark matching words in a document's text with `.hl`, since they are the document's own words; a match in a document's name is underlined, never yellow. Without scripts both are hidden.
+Uploaded file names (Arkivmono, hairline rows) on the left, the sorted archive (grouped shelves) on the right, joined by paper curves at 30% opacity; hovering a row isolates its line and dims the rest to 40%. The search field is a bare input over a 1.5px paper underline with a focus ring around the row; results mark matching words in a document's text with `.hl`, since they are the document's own words; a match in a document's name is underlined, never yellow. The search also reads the uploaded file names; when only that name matches, the result shows it, underlined. Without scripts both are hidden.
 
 ### Motion inventory
 - **The last swift** (`seglare.js`, hero canvas): a chronophotographic sequence of paper silhouettes rising from the nest under the eave to the upper right, 3.6s once, starting after fonts and the drawing load; then nothing moves. Reduced motion: the finished sequence only. No script: no swifts. Print: hidden.

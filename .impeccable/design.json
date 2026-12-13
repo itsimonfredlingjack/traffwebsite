@@ -302,7 +302,7 @@
       },
       {
         "name": "The Checked Quote Rule",
-        "body": "Every element with the class `hl` in a page's HTML must carry `data-doc=\"<id>\"`, and its text must occur word for word in that document's text in `site/js/arkiv.js`. `tools/verify-quotes.mjs` checks this (`npm run check`) and `tools/build.mjs` stops the build on any mismatch. To add a quote, write it into the document in `arkiv.js` first, then quote it.",
+        "body": "Every element with the class `hl` in the site's HTML must carry `data-doc=\"<id>\"`, and its text must occur word for word in that document's text in `site/js/arkiv.js`, beginning and ending on whole words. Where the site also shows the document as a page (`<article data-doc-id=\"<id>\">`), the quote must stand word for word on that page too. `tools/verify-quotes.mjs` checks this (`npm run check`), and `tools/build.mjs` stops the build on any mismatch, on a highlight it cannot read, or when it finds no highlights at all. To add a quote, write it into the document in `arkiv.js` (and on its page, if shown) first, then quote it. A quote cut so that it changes the meaning, such as one that drops a \"not\", still needs a human eye.",
         "section": "colors"
       },
       {

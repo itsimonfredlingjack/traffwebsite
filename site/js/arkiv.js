@@ -12,7 +12,7 @@ export const ARKIV = [
     om: 'Inskannad',
     text: [
       'Protokoll fört vid styrelsemöte i Bostadsrättsföreningen Lindgården.',
-      'Närvarande: Karin Ek (ordförande), Per Lindqvist, Anna Berg och Mats Holm.',
+      'Närvarande: Karin Ek (ordförande), Per Lindqvist, Anna Berg och Mats Holm',
       '§ 1 Mötets öppnande. Ordföranden förklarade mötet öppnat.',
       '§ 2 Val av justerare. Per Lindqvist valdes att justera protokollet.',
       '§ 3 Föregående protokoll. Protokollet från 9 april 2019 lades till handlingarna.',
