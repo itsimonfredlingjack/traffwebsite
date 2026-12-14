@@ -7,10 +7,6 @@ colours of the site, and written in the sizes and formats the page asks for.
     python3 tools/photos.py [path/to/last-swift/assets]
 
 Needs Pillow and ffmpeg with libaom-av1 (for AVIF).
-
-Each JPEG and WebP carries a note on where it came from (written with
-Impeccable's `embed-prompt`). Writing the files again drops it: embed it
-again afterwards, and check with `impeccable embed-prompt --scan site`.
 """
 
 import subprocess
@@ -22,7 +18,7 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "img"
-SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / "Projects/traffai/marketing-movies/last-swift/assets"
+SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / "Projects/traff-production-material/marketing-movies/last-swift/assets"
 
 INK = (25, 25, 22)
 PAPER = (244, 241, 231)
