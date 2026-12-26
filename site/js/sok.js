@@ -10,7 +10,7 @@ const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // NFC first, so that å, ä and ö typed or pasted in decomposed form still match.
 const lower = (text) => text.normalize('NFC').toLocaleLowerCase('sv');
 
-function marked(text, words, className = 'hl') {
+export function marked(text, words, className = 'hl') {
   const out = document.createDocumentFragment();
   // Mark the whole word a match sits in: ”tornseglaren”, not ”tornseglare|n”.
   const pattern = new RegExp(`([\\p{L}\\p{N}]*(?:${words.map(escape).join('|')})[\\p{L}\\p{N}]*)`, 'giu');
@@ -40,7 +40,7 @@ export function search(query) {
   }).filter(Boolean);
 }
 
-export function initSok(form) {
+export function initSok(form, openDocument) {
   if (!form) return;
   const input = form.querySelector('input');
   const count = form.querySelector('[data-antal]');
@@ -60,7 +60,9 @@ export function initSok(form) {
       const li = document.createElement('li');
       const head = document.createElement('p');
       head.className = 'traff__huvud';
-      const title = document.createElement('span');
+      const title = document.createElement('button');
+      title.type = 'button';
+      title.addEventListener('click', () => openDocument(doc, { words }));
       title.className = 'traff__titel';
       // Yellow is for words in the document itself; a match in its name
       // is underlined instead.
@@ -97,6 +99,6 @@ export function initSok(form) {
 
   // Start with a search already made, so the section shows what a hit looks
   // like. A value the browser restored is kept.
-  if (!input.value) input.value = 'tornseglare';
+  if (!input.value) input.value = 'kaffe';
   run();
 }

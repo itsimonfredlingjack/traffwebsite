@@ -101,6 +101,7 @@ export const ARKIV = [
     datum: '2023-03-01',
     text: [
       'Tvättstugan får användas mellan kl. 7 och 21.',
+      'Hundar och katter ska hållas kopplade på gården.',
       'Cyklar ställs i cykelrummet eller i cykelställen på gården.',
       'Det är inte tillåtet att grilla på balkongen. Använd grillplatsen på gården.',
     ],
@@ -151,10 +152,6 @@ export const ARKIV = [
     ],
   },
 ];
-
-export const GRUPPER = ['Protokoll', 'Avtal', 'Stadgar och regler', 'Ekonomi', 'Underhåll', 'Övrigt'];
-
-export const ANTAL_HANDLINGAR = 214;
 
 const MANADER = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
 

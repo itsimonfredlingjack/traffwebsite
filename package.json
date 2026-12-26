@@ -8,6 +8,6 @@
   },
   "scripts": {
     "build": "node tools/build.mjs",
-    "check": "node tools/verify-quotes.mjs"
+    "check": "node tools/verify-quotes.mjs && node --test tools/example.test.mjs"
   }
 }
